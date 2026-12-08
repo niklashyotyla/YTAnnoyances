@@ -382,7 +382,6 @@ youtube.com##.ytp-info-panel-preview
 ! watch on youtube overlay
 youtube.com##.ytp-impression-link
 
-
 !!!! MY OWN
 ! Youtube Annoyances
 youtube.com##ytm-item-section-renderer.scwnr-content:nth-of-type(1) > lazy-list > .item
@@ -396,6 +395,13 @@ youtube.com##.ytp-paid-content-overlay, .ytmPaidContentOverlayHost
 youtube.com##.ytp-scroll-min.ytp-pause-overlay
 youtube.com###offer-module > .ytd-watch.style-scope
 youtube.com##grid-shelf-view-model.ytd-item-section-renderer.ytGridShelfViewModelHost
+
+! YT Search - keep only videos (no shorts)
+youtube.com##ytd-search ytd-item-section-renderer>#contents>:is(:not(ytd-video-renderer,yt-showing-results-for-renderer,[icon-name="promo-full-height:EMPTY_SEARCH"]),ytd-video-renderer:has([aria-label="Shorts"])),ytd-secondary-search-container-renderer
+
+! Video annotations
+/annotations_module.js$script,xhr,important,domain=youtube.com
+/endscreen.js$script,xhr,important,domain=youtube.com
 
 ! Remove empty spaces in grid
 www.youtube.com##ytd-rich-grid-row,#contents.ytd-rich-grid-row:style(display: contents !important)
